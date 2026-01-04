@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Guidance Consultation - Expert Guidance for 10th & 12th Students</title>
+    <style>
+        /* --- CORE WEBSITE STYLES --- */
+        body { font-family: sans-serif; margin: 0; padding: 0; line-height: 1.6; }
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 20px 0; }
+        header, footer { background-color: #004d99; color: white; padding: 10px 0; text-align: center; }
+        nav a { color: white; margin: 0 15px; text-decoration: none; }
+        section { padding: 60px 0; }
+        #hero { background-color: #f4f8ff; text-align: center; padding: 100px 0; }
+        .cta-button { 
+            background-color: #ff6600; 
+            color: white; 
+            padding: 15px 30px; 
+            text-decoration: none; 
+            font-size: 1.2em; 
+            border-radius: 5px; 
+            display: inline-block; 
+            margin-top: 20px; 
+            transition: background-color 0.3s, box-shadow 0.5s;
+            animation: pulse 1.5s infinite; 
+        }
+        .cta-button:hover { background-color: #e65c00; }
+        .service-item, .feature-item { 
+            border: 1px solid #ddd; 
+            padding: 20px; 
+            margin-bottom: 20px; 
+            border-radius: 8px; 
+            transition: transform 0.3s ease, box-shadow 0.3s ease; 
+        }
+        .service-item:hover, .feature-item:hover {
+            transform: translateY(-5px); 
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); 
+        }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .contact-method { padding: 20px; background-color: #fff; border-radius: 8px; text-align: center; }
+        .whatsapp-button { 
+            background-color: #25D366; 
+            color: white; 
+            padding: 15px 30px; 
+            text-decoration: none; 
+            font-size: 1.2em; 
+            border-radius: 50px; 
+            display: inline-block; 
+            margin: 15px auto 20px auto; 
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        .whatsapp-button:hover { background-color: #1aa050; }
+
+        /* --- LOGO STYLING --- */
+        header .container {
+            display: flex;
+            justify-content: space-between; 
+            align-items: center;
+        }
+        .header-logo { height: 50px; width: auto; vertical-align: middle; margin-right: 20px; }
+        .footer-logo { height: 30px; opacity: 0.7; margin-left: 10px; vertical-align: middle; }
+        header h1 { display: none; }
+        header nav { margin-left: auto; }
+        .logo-link { text-decoration: none; color: white; display: flex; align-items: center; }
+
+        /* --- Floating Free Counselling CTA --- */
+        .floating-cta {
+            position: fixed; bottom: 20px; right: 20px; background-color: #4CAF50; color: white;
+            padding: 15px 20px; border-radius: 50px; text-align: center; text-decoration: none;
+            font-size: 1.1em; font-weight: bold; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); 
+            z-index: 1000; transition: background-color 0.3s ease, transform 0.3s ease;
+            animation: pulse-green 2s infinite; 
+        }
+        .floating-cta:hover { background-color: #45a049; transform: scale(1.05); }
+        .floating-cta span.icon { margin-right: 8px; font-size: 1.5em; vertical-align: middle; }
+        @media (max-width: 600px) {
+            .floating-cta { bottom: 15px; right: 15px; padding: 12px 15px; font-size: 1em; }
+            .floating-cta span.icon { font-size: 1.2em; margin-right: 5px; }
+            header .container { flex-direction: column; }
+            header nav { margin-top: 10px; }
+        }
+
+        /* --- Animation Keyframes --- */
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 102, 0, 0.7); } 
+            70% { box-shadow: 0 0 0 10px rgba(255, 102, 0, 0); } 
+            100% { box-shadow: 0 0 0 0 rgba(255, 102, 0, 0); } 
+        }
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7); } 
+            70% { box-shadow: 0 0 0 10px rgba(76, 175, 80, 0); } 
+            100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); } 
+        }
+        
+        /* --- MODAL/POP-UP STYLES --- */
+        .modal-overlay {
+            display: none; 
+            position: fixed;
+            z-index: 1001; 
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.6); 
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto; 
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%; 
+            max-width: 500px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s;
+        }
+        .close-button {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            line-height: 1;
+            padding: 0 5px;
+        }
+        .close-button:hover,
+        .close-button:focus {
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Form specific styles */
+        .modal-content label {
+            font-weight: bold;
+            display: block; 
+            margin-top: 15px;
+        }
+        .modal-content input, .modal-content select {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box; 
+        }
+        .modal-content button[type="submit"] {
+            margin-top: 20px;
+            background: #004d99; 
+        }
+        .modal-content button[type="submit"]:hover {
+            background: #003366;
+        }
+        .registration-cta {
+             background-color: #ff6600; 
+             color: white; 
+             padding: 10px 20px; 
+             border: none; 
+             border-radius: 5px;
+             cursor: pointer;
+             font-size: 1em;
+             margin-top: 20px;
+             transition: background-color 0.3s;
+        }
+        .registration-cta:hover {
+            background-color: #e65c00;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="#home" class="logo-link">
+                <img src="1000026794.png" alt="Career Guidance Consultation Logo" class="header-logo">
+                <h1>Career Guidance Consultation</h1> 
+            </a>
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#about">About Us</a>
+                <a href="#services">Services</a>
+                <a href="#whyus">Why Choose Us</a>
+                <a href="#contact">Book Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home">
+        <div class="container" id="hero">
+            <span style="font-size: 2em;">🌟</span>
+            <h2>Career Consultancy Services for 10th & 12th Students</h2>
+            <h3>Choose the Right Career. Choose the Right University. Choose a Better Future.</h3>
+            
+            <p style="max-width: 700px; margin: 20px auto; font-size: 1.1em;">
+                We help students of Class 10th & 12th make informed career decisions through personalised guidance. Our expert counselling supports students in identifying their strengths, interests, and suitable career paths.
+            </p>
+
+            <a href="#contact" class="cta-button">📢 Book Your Free Consultation Session Today!</a>
+            
+            <button class="registration-cta" onclick="openModal()">
+                Register for Free Profile Evaluation
+            </button>
+        </div>
+    </section>
+
+    <section id="about" style="background-color: #f4f8ff;">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 40px; color: #004d99;">🎯 Our Mission: Guiding Future Success</h2>
+            <p style="text-align: center; max-width: 900px; margin: 0 auto 60px auto; font-size: 1.1em;">
+                At Career Guidance Consultation, our mission is simple: to transform uncertainty into clarity. We believe every student holds unique potential, and our role is to illuminate the educational and professional pathways that align with their true interests and aptitudes. We move beyond generic advice to provide a strategic, unbiased, and personalized roadmap for a fulfilling future.
+            </p>
+            
+            <h3 style="text-align: center; margin-bottom: 40px;">Meet Our Expert Team</h3>
+
+            <div class="grid-2">
+                <div style="padding: 20px; border-left: 3px solid #ff6600; background-color: white; border-radius: 8px;">
+                    <h4 style="color: #004d99;">Strategic Career Mapping</h4>
+                    <p>Our team brings a unique blend of academic insight and career marketing expertise. We specialize in seeing the *big picture*—helping students not just pick a course, but build a personal brand and strategic direction that maximizes future opportunities. Our focus is on aligning academic choices with real-world career market demands.</p>
+                    <p><strong>Expertise:</strong> Career Mapping, Strategic Course Alignment, University Placement Strategy.</p>
+                </div>
+
+                <div style="padding: 20px; border-left: 3px solid #004d99; background-color: white; border-radius: 8px;">
+                    <h4 style="color: #004d99;">Personalized Guidance & Mentorship</h4>
+                    <p>We are dedicated to hands-on, one-on-one mentorship, specializing in understanding the individual needs and psychological barriers students face during major life decisions. Our background ensures students develop the confidence and communication abilities necessary to excel in their chosen academic path and future career.</p>
+                    <p><strong>Expertise:</strong> Aptitude Analysis, Stream Selection Support, Confidence and Skill Development.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" style="background-color: #ffffff;">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 40px;">📌 Our Core Services</h2>
+            
+            <div class="grid-2">
+                <div class="service-item">
+                    <h3>1️⃣ Career Guidance & Aptitude Analysis</h3>
+                    <ul>
+                        <li>Understanding student’s interests, skills & strengths.</li>
+                        <li>**Stream selection support** for 10th students.</li>
+                        <li>**Career mapping** for 12th students.</li>
+                    </ul>
+                </div>
+                
+                <div class="service-item">
+                    <h3>2️⃣ University & Course Selection</h3>
+                    <ul>
+                        <li>Guidance for top colleges in India & abroad.</li>
+                        <li>Support in choosing the right course (e.g., **Medical (NEET), Engineering (JEE), Agriculture, OTT/Media,** BBA, BCA, B.Sc, etc.).</li>
+                        <li>Detailed planning on **getting through different entrance exams** and selection processes.</li>
+                        <li>Compare colleges based on fees, placements, facilities & location.</li>
+                    </ul>
+                </div>
+                
+                <div class="service-item">
+                    <h3>3️⃣ Admission Support</h3>
+                    <ul>
+                        <li>Form filling assistance and documentation support.</li>
+                        <li>Scholarship & education loan guidance.</li>
+                    </ul>
+                </div>
+                
+                <div class="service-item">
+                    <h3>4️⃣ Personality & Skill Development</h3>
+                    <ul>
+                        <li>Confidence-building sessions and interview prep.</li>
+                        <li>Communication skill improvement workshops.</li>
+                        <li>Goal-setting guidance.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="whyus" style="background-color: #f4f8ff;">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 40px;">✨ Why Career Guidance Consultation is Your Best Choice</h2>
+            
+            <div class="grid-3">
+                <div class="feature-item">
+                    <h4>Personalized Guidance</h4>
+                    <p>Dedicated one-on-one counselling tailored to the student's unique strengths and profile.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>100% Unbiased</h4>
+                    <p>Recommendations are objective, based solely on interest, skills, and future scope, not commission.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>Expert Team</h4>
+                    <p>Our combined expertise ensures comprehensive and diverse perspectives for every student.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>Up-to-Date Information</h4>
+                    <p>Latest, verified information on best universities, changing admission criteria, and placement records.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>Affordable Services</h4>
+                    <p>High-quality, comprehensive guidance through student-friendly and transparent packages.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>Strategic Career Mapping</h4>
+                    <p>We map a complete career roadmap for long-term success, not just a course selection.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="background-color: #ff6600; color: white; padding: 80px 0;">
+        <div class="container" style="text-align: center;">
+            <h2>📞 Book Your Counselling Session Today!</h2>
+            <p style="font-size: 1.2em; margin-bottom: 40px;">Get started immediately by filling out the form below or contacting us directly.</p>
+            
+            <div class="grid-2" style="max-width: 900px; margin: 30px auto;">
+                
+                <div class="contact-method">
+                    <h3 style="color: #004d99; margin-top: 0;">Quick Inquiry Form</h3>
+                    <p style="color: #333;">Fill out the form below and we will contact you via **cgcservices@gmail.com** to schedule your session.</p>
+                    <form action="mailto:cgcservices@gmail.com" method="POST" enctype="text/plain">
+                        <input type="text" name="Name" placeholder="Your Name" required style="width: 100%; padding: 10px; margin-bottom: 10px;">
+                        <input type="email" name="Email_Phone" placeholder="Your Email or Phone" required style="width: 100%; padding: 10px; margin-bottom: 10px;">
+                        <select name="Role" style="width: 100%; padding: 10px; margin-bottom: 10px;">
+                            <option>I am a 10th/12th Student</option>
+                            <option>I am a Parent</option>
+                        </select>
+                        <button type="submit" class="cta-button" style="background-color: #004d99;">Send Inquiry via Email</button>
+                    </form>
+                </div>
+
+                <div class="contact-method">
+                    <h3 style="color: #004d99; margin-top: 0;">Direct WhatsApp Chat 💬</h3>
+                    <p style="color: #333;">Need an immediate response? Click the button below to connect directly with our business account.</p>
+                    
+                    <a href="https://wa.me/+91 95572 20416" class="whatsapp-button">
+                        <span style="font-size: 1.2em; vertical-align: middle;">🟢</span> Chat on WhatsApp
+                    </a>
+                    
+                    <p style="color: #333;">**or Email us directly at:** <a href="mailto:cgcservices@gmail.com">cgcservices@gmail.com</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <a href="#contact" class="floating-cta">
+        <span class="icon">💡</span> Free Counselling!
+    </a>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Career Guidance Consultation. 
+               <img src="1000026794.png" alt="CGC Logo" class="footer-logo">
+               All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+
+    <div id="studentModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal()">&times;</span>
+            <h2>Student Details Form</h2>
+
+            <form action="https://formsubmit.co/cgcservices08@gmail.com" method="POST">
+
+                <label>Name:</label>
+                <input type="text" name="name" required>
+
+                <label>Class:</label>
+                <input type="text" name="class" required>
+
+                <label>Stream:</label>
+                <input type="text" name="stream" required>
+
+                <label>Interest:</label>
+                <input type="text" name="interest" required>
+
+                <label>City:</label>
+                <input type="text" name="city" required>
+
+                <label>Willing to Relocate?</label>
+                <select name="willing_to_locate" required>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+
+                <label>Phone Number:</label>
+                <input type="text" name="phone" required>
+
+                <button type="submit">Submit Details & Get Evaluation</button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // Get the modal element
+        var modal = document.getElementById("studentModal");
+
+        // Function to open the modal
+        function openModal() {
+            modal.style.display = "block";
+        }
+
+        // Function to close the modal
+        function closeModal() {
+            modal.style.display = "none";
+        }
+
+        // Close the modal if the user clicks anywhere outside of the modal content
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
